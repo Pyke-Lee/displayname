@@ -6,18 +6,32 @@
 	"description": "This mod allows you to change player display names via commands, seamlessly syncing the new nicknames across chat, tab lists, and nametags in real-time.",
 	"authors": [ "Pyke__Lee" ],
 	"contact": { },
-	"license": "LGPL 3.0",
+	"license": "ARR",
 	"icon": "assets/displayname/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [ "kr.pyke.displayname.DisplayName" ],
 		"client": [ "kr.pyke.displayname.client.DisplayNameClient" ]
 	},
-	"mixins": [ "displayname.mixins.json" ],
+	"mixins": [
+		"displayname.mixins.json",
+		{
+			"config": "displayname.svc.mixins.json",
+			"environment": "client"
+		},
+		{
+			"config": "displayname.plasmo.mixins.json",
+			"environment": "client"
+		}
+	],
 	"depends": {
 		"fabricloader": ">=0.17.4",
 		"minecraft": "~1.21.1",
 		"java": ">=21",
 		"fabric-api": "*"
+	},
+	"suggests": {
+		"voicechat": "*",
+		"plasmovoice": "*"
 	}
 }

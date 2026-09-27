@@ -11,7 +11,22 @@ base {
 }
 
 repositories {
-
+	mavenCentral()
+	maven {
+		name = 'Plasmoverse'
+		url = 'https://repo.plasmoverse.com/releases'
+	}
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = 'Modrinth'
+				url = 'https://api.modrinth.com/maven'
+			}
+		}
+		filter {
+			includeGroup 'maven.modrinth'
+		}
+	}
 }
 
 dependencies {
@@ -22,6 +37,13 @@ dependencies {
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// Simple Voice Chat
+	modCompileOnly("maven.modrinth:simple-voice-chat:${project.simple_voice_chat_version}")
+
+	// Plasmo Voice
+	modCompileOnly("su.plo.voice:protocol:${project.plasmo_voice_api_version}")
+	modCompileOnly("maven.modrinth:plasmo-voice:${project.plasmo_voice_version}")
 }
 
 processResources {
@@ -47,7 +69,7 @@ jar {
 	inputs.property "archivesName", project.base.archivesName
 
 	from("LICENSE") {
-		rename { "${it}_${inputs.properties.archivesName}"}
+		rename { "${it}_${inputs.properties.archivesName}" }
 	}
 }
 
@@ -59,6 +81,5 @@ publishing {
 		}
 	}
 
-	repositories {
-	}
+	repositories { }
 }
