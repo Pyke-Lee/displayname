@@ -1,17 +1,17 @@
 object BuildConfig {
     const val JAVA_VERSION: Int = 25
 
-    const val MINECRAFT_VERSION_RANGE: String = ">=26.1" // range: ">=26.1 <27.1"
+    const val MINECRAFT_VERSION_RANGE: String = ">=26.3" // range: ">=26.1 <27.1"
     val MINECRAFT_VERSION_MIN: String = MINECRAFT_VERSION_RANGE.split(" ")[0].replace(Regex("^[><=!\\[\\]()]+"), "")
-    const val MINECRAFT_VERSION: String = "26.1.2"
-    const val FABRIC_LOADER_VERSION: String = "0.19.2"
-    const val FABRIC_API_VERSION: String = "0.147.0+26.1.2"
+    const val MINECRAFT_VERSION: String = "26.3"
+    const val FABRIC_LOADER_VERSION: String = "0.19.5"
+    const val FABRIC_API_VERSION: String = "0.162.0+26.3"
 
-    var MOD_VERSION: String = "0.1.2"
+    var MOD_VERSION: String = "0.1.0"
 
-    const val SIMPLE_VOICE_CHAT_MOD_VERSION: String = "fabric-2.6.16+26.1.2"
-    const val PLASMO_VOICE_API_VERSION: String = "2.1.13"
-    const val PLASMO_VOICE_MOD_VERSION: String = "fabric-26.1-2.1.13"
+    const val SIMPLE_VOICE_CHAT_MOD_VERSION: String = "fabric-2.6.24+26.3"
+    const val PLASMO_VOICE_API_VERSION: String = "2.1.17"
+    const val PLASMO_VOICE_MOD_VERSION: String = "fabric-26.3-2.1.17"
 }
 
 plugins {
