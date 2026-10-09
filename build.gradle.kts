@@ -97,26 +97,8 @@ tasks.test {
 fun createVersionString(): String {
     val builder = StringBuilder()
 
-    val isReleaseBuild = project.hasProperty("build.release")
-    val buildId = System.getenv("GITHUB_RUN_NUMBER")
-
-    if (isReleaseBuild) {
-        builder.append(BuildConfig.MOD_VERSION)
-    } else {
-        builder.append(BuildConfig.MOD_VERSION.substringBefore('-'))
-        builder.append("-snapshot")
-    }
-
+    builder.append(BuildConfig.MOD_VERSION)
     builder.append("+mc").append(BuildConfig.MINECRAFT_VERSION)
-
-    if (!isReleaseBuild) {
-        if (buildId != null) {
-            builder.append("-build.${buildId}")
-        }
-        else {
-            builder.append("-local")
-        }
-    }
 
     return builder.toString()
 }
