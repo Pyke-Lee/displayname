@@ -5,6 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import kr.pyke.displayname.client.cache.DisplayNameCache;
+import kr.pyke.displayname.util.Utils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -64,7 +65,7 @@ public class EntityArgumentMixin {
                 else { allow = lower.startsWith(remainingNoQuote) || quotedLower.startsWith("\"" + remaining); }
 
                 if (!allow) { continue; }
-                if (added.add(lower)) { list.suggest(quoted); }
+                if (added.add(lower)) { list.suggest(remaining.startsWith("\"") || Utils.needsQuotes(plain) ? quoted : plain); }
             }
         });
     }
