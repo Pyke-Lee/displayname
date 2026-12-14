@@ -81,16 +81,8 @@ tasks.test {
 fun createVersionString(): String {
     val builder = StringBuilder()
 
-    val isReleaseBuild = project.hasProperty("build.release")
-
-    if (isReleaseBuild) {
-        builder.append(BuildConfig.MOD_VERSION)
-    } else {
-        builder.append(BuildConfig.MOD_VERSION.substringBefore('-'))
-        builder.append("-snapshot")
-    }
-
-    builder.append("+mc").append(BuildConfig.MINECRAFT_VERSION)
+    builder.append(BuildConfig.MOD_VERSION)
+    builder.append("+fabric-").append(BuildConfig.MINECRAFT_VERSION)
 
     return builder.toString()
 }
