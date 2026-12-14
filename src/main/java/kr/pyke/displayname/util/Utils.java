@@ -1,5 +1,6 @@
 package kr.pyke.displayname.util;
 
+import com.mojang.brigadier.StringReader;
 import kr.pyke.displayname.data.DisplayNameData;
 import kr.pyke.displayname.network.packet.s2c.S2C_SendSingleDisplayName;
 import kr.pyke.displayname.type.MESSAGE_TYPE;
@@ -12,6 +13,14 @@ import java.util.List;
 
 public class Utils {
     private Utils() { }
+
+    public static boolean isAllowedInUnquotedName(char c) {
+        return StringReader.isAllowedInUnquotedString(c) || Character.isLetter(c);
+    }
+
+    public static boolean needsQuotes(String name) {
+        return !name.chars().allMatch(c -> isAllowedInUnquotedName((char) c));
+    }
 
     public static void refreshTabList(ServerPlayer player) {
         EnumSet<ClientboundPlayerInfoUpdatePacket.Action> actions = EnumSet.of(
