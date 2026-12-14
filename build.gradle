@@ -3,11 +3,11 @@ plugins {
 	id 'maven-publish'
 }
 
-version = project.mod_version
+version = "${project.mod_version}+fabric-${project.minecraft_version}"
 group = project.maven_group
 
 base {
-	archivesName = "${project.archives_base_name}-${project.minecraft_version}"
+	archivesName = project.archives_base_name
 }
 
 repositories {
@@ -50,6 +50,10 @@ jar {
 	from("LICENSE") {
 		rename { "${it}_${inputs.properties.archivesName}"}
 	}
+}
+
+remapJar {
+	destinationDirectory = layout.buildDirectory.dir("mods")
 }
 
 publishing {
