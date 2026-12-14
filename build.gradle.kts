@@ -7,7 +7,7 @@ object BuildConfig {
     const val FABRIC_LOADER_VERSION: String = "0.19.2"
     const val FABRIC_API_VERSION: String = "0.147.0+26.1.2"
 
-    var MOD_VERSION: String = "0.1.2"
+    var MOD_VERSION: String = "0.1.3"
 
     const val SIMPLE_VOICE_CHAT_MOD_VERSION: String = "fabric-2.6.16+26.1.2"
     const val PLASMO_VOICE_API_VERSION: String = "2.1.13"
